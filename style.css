@@ -10,26 +10,29 @@ body {
     background-color: rgb(27, 26, 85);
 }
 
+/* --- Navbar --- */
 nav {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 2cm;
+    height: 70px; /* แทน cm */
     background: rgb(7, 15, 43);
     display: flex;
     align-items: center;
     justify-content: center;
     margin: auto;
     z-index: 1000;
+    padding: 0 20px;
 }
+
 nav a {
     position: relative;
     text-decoration: none;
-    color:rgb(146, 144, 195);
-    font-size: 8mm;
+    color: rgb(146, 144, 195);
+    font-size: 1.2rem; /* responsive */
     letter-spacing: 0.5px;
-    padding: 0 25px;
+    padding: 0 15px;
 } 
 
 nav a:after {
@@ -39,142 +42,123 @@ nav a:after {
     height: 3px;
     width: 0;
     left: 0;
-    bottom: -10px;
-    cursor: pointer;
+    bottom: -8px;
     transition: 0.3s;
 }
 
 nav a:hover {
     color: white;
-    cursor: pointer;
 }
 
 nav a:hover:after {
     width: 100%;
 }
 
+/* --- Container --- */
 #container {
     display: flex;
+    flex-wrap: wrap; /* ให้ย่อเป็น column บนจอเล็ก */
     align-items: flex-start;
-    margin-top: 5%;
-    margin-left: 2%;
-    gap: 20px;
+    margin-top: 100px; /* เลี่ยงทับ navbar */
+    margin-left: auto;
+    margin-right: auto;
+    gap: 50px;
+    max-width: 1200px;
+    padding: 0 20px;
 }
 
 #pic img { 
-    width: 400px;
-    height: 480px;
+    max-width: 300px;
+    height: auto;
     border-radius: 15px;
 }
 
 #tb {
     flex: 1;
+    min-width: 280px;
 }
 
 #tb h1 {
     margin-bottom: 10px;
     color: transparent;
-    -webkit-text-stroke: 3px rgb(146, 144, 195);
-    font-size: 20mm;
-    cursor: default;
+    -webkit-text-stroke: 2px rgb(146, 144, 195);
+    font-size: clamp(2rem, 5vw, 5rem); /* responsive font */
 }
 
+/* About Me hover effect */
 #tb h1::before {
     content: "About Me";
     position: absolute;
-    width: 0%;
-    height: 8%;
-    color: rgb(146, 144, 195);
+    height: auto;
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(146, 144, 195);
     overflow: hidden;
-    transition: 1s ease-in-out;
-    cursor: default;
-}
-
-#tb h1:hover::before {
-    width: 100%;
-    filter: drop-shadow(0 0 25px rgb(27, 26, 85));
-    cursor: default;
-}
-
-#pf {
-    border:10px solid rgb(83, 92, 145);
-    border-radius: 20px;
-    background-color: rgb(83, 92, 145);
-    color: white;
-    margin-right: 2%;
-    padding: 20px;
-    height: 386px;
-}
-
-#pf p{
-    font-size: 8mm;
-    width: 100%;
-    text-align: justify;
-    cursor: default;
-}
-
-#tb1 h1{
-    text-align: center;
-    font-size: 3cm;
-    color: transparent;
-    -webkit-text-stroke: 5px rgb(146, 144, 195);
-    cursor: default;
-    position: relative;
-}
-
-#tb1 h1 {
-    text-align: center;
-    font-size: 3cm;
-    color: transparent;
-    -webkit-text-stroke: 5px rgb(146, 144, 195);
-    cursor: default;
     transition: color 0.5s ease-in-out, filter 1s ease-in-out;
 }
 
-#tb1 h1:hover {
+#tb h1:hover::before {
     color: rgb(146, 144, 195);
-    -webkit-text-stroke: 5px rgb(146, 144, 195);
 }
 
-#card img {
+/* --- Profile box --- */
+#pf {
+    border: 5px solid rgb(83, 92, 145);
     border-radius: 20px;
-    width: 100px;
+    background-color: rgb(83, 92, 145);
+    color: white;
+    margin-right: auto;
+    padding: 20px;
+    max-width: 100%;
 }
 
+#pf p {
+    font-size: 1rem;
+    text-align: justify;
+}
+
+/* --- Section Title --- */
+#tb1 h1, #tb2 h1 {
+    text-align: center;
+    font-size: clamp(2rem, 6vw, 5rem);
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(146, 144, 195);
+    transition: color 0.5s ease-in-out, filter 1s ease-in-out;
+}
+
+#tb1 h1:hover, #tb2 h1:hover {
+    color: rgb(146, 144, 195);
+}
+
+/* --- Skills Grid --- */
 .skill-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
     max-width: 1200px;
     margin: auto;
+    padding: 20px;
 }
 
-.card{
-    background: rgb(146, 144, 195);;
-    padding: 10px;
+.card {
+    background: rgb(146, 144, 195);
+    padding: 20px;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
     text-align: center;
-    position: relative;
-    overflow: hidden;
 }
 
 .card h2 {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     margin-bottom: 1rem;
     color: white;
-    transition: color 0.3s ease;
-    text-align: center;
 }
 
 .card img {
-    width: 200px;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
     border: 3px solid rgb(146, 144, 195);
-    height: 220px;
-    object-fit: cover;
     border-radius: 12px;
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
     margin-bottom: 1rem;
 }
 
@@ -182,41 +166,44 @@ nav a:hover:after {
     color: white;
     line-height: 1.7;
     font-size: 1rem;
-    transition: color 0.3s ease;
-    text-align: center;
 }
 
-#tb2 h1{
-    text-align: center;
-    font-size: 3cm;
-    color: transparent;
-    -webkit-text-stroke: 5px rgb(146, 144, 195);
-    cursor: default;
-    position: relative;
-}
-
-#tb2 h1 {
-    text-align: center;
-    font-size: 3cm;
-    color: transparent;
-    -webkit-text-stroke: 5px rgb(146, 144, 195);
-    cursor: default;
-    transition: color 0.5s ease-in-out, filter 1s ease-in-out;
-}
-
-#tb2 h1:hover {
-    color: rgb(146, 144, 195);
-    -webkit-text-stroke: 5px rgb(146, 144, 195);
-}
-
+/* --- Contact Section --- */
 #ct-sec {
-    border: 10px solid rgb(146, 144, 195);
-    height: 8cm;
-    width: 30cm;
+    border: 5px solid rgb(146, 144, 195);
+    max-width: 1000px;
     border-radius: 20px;
-    margin: 1% auto;
-    padding: 100px;
+    margin: 2% auto;
+    padding: 40px 20px;
     background-color: rgb(146, 144, 195);
     text-align: center;
-    font-size: 2cm;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 768px) {
+    nav {
+        height: auto;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+    #container {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 80px;
+    }
+
+    #pf {
+        padding: 15px;
+    }
+
+    #ct-sec {
+        padding: 20px;
+        font-size: 1.5rem;
+    }
 }
